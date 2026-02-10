@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Just Notes</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0b0c15">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <app-header></app-header>
+    <main>
+        <note-list></note-list>
+    </main>
+    <!-- Load components first -->
+    <script src="components/app-header.js"></script>
+    <script src="components/note-list.js"></script>
+    <!-- Load main application logic -->
+    <script type="module" src="main.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('Service Worker registered!'))
+                    .catch(err => console.log('Service Worker registration failed:', err));
+            });
+        }
+    </script>
+</body>
+
+</html>

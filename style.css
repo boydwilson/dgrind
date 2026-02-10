@@ -1,0 +1,67 @@
+:root {
+    /* Space Theme (Default) */
+    --bg-primary: #0b0c15;
+    --bg-secondary: #161822; /* Card bg */
+    --text-primary: #e0e6ed;
+    --text-secondary: #9499a6;
+    --accent-color: #64b5f6; /* Soft Blue */
+    --border-color: #2a2e3b;
+    --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+    --spacing-unit: 8px;
+    --border-radius: 8px;
+}
+
+[data-theme="cozy-cat"] {
+    --bg-primary: #fdf6e3;
+    --bg-secondary: #eee8d5;
+    --text-primary: #657b83;
+    --text-secondary: #93a1a1;
+    --accent-color: #cb4b16; /* Muted Orange */
+    --border-color: #d3cbb7;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+app-header {
+    display: block;
+    padding: calc(var(--spacing-unit) * 2);
+    border-bottom: 1px solid var(--border-color);
+    background-color: var(--bg-secondary);
+}
+
+main {
+    flex: 1;
+    padding: calc(var(--spacing-unit) * 3);
+    overflow-y: auto;
+}
+
+/* Utilities */
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: var(--border-radius);
+    background-color: var(--accent-color);
+    color: var(--bg-primary);
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
